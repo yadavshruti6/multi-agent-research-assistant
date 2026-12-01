@@ -1,0 +1,24 @@
+# Render Blueprint — one free web service (Python runtime, no Docker needed).
+# In Render: New → Blueprint → select this repo. Then set GOOGLE_API_KEY
+# (optional) as a secret env var. No other secrets are required.
+services:
+  - type: web
+    name: multi-agent-research-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: MAX_REVISIONS
+        value: "1"
+      - key: REQUEST_TIMEOUT
+        value: "15"
+      - key: MAX_SOURCES
+        value: "5"
+      - key: APP_ENV
+        value: production

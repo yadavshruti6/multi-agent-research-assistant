@@ -1,0 +1,9 @@
+# Runtime dependencies. Versions pinned to the ones tested locally on
+# 1 Dec 2026 (Python 3.12, pytest 35/35 passing, live end-to-end verified).
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+langgraph==1.2.24
+duckduckgo-search==8.1.1
+requests==2.34.2
+python-dotenv>=1.0,<2
