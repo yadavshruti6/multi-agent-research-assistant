@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent Research Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>🔍 Multi-Agent Research Assistant</h1>
+    <p class="subtitle">
+      Four specialised AI agents — <strong>Planner</strong>, <strong>Researcher</strong>,
+      <strong>Summarizer</strong> and <strong>Critic</strong> — orchestrated with LangGraph.
+      Ask a question, watch the handoffs live, get a cited, structured brief.
+    </p>
+    <p id="modeBadge" class="badge">Checking mode…</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form id="researchForm">
+        <label for="topic">Research topic</label>
+        <input id="topic" type="text" maxlength="200" required
+               placeholder="e.g. RAG vs fine-tuning for enterprise QA" />
+        <div class="row">
+          <div>
+            <label for="depth">Depth</label>
+            <select id="depth">
+              <option value="quick">Quick — 3 sub-questions</option>
+              <option value="standard" selected>Standard — 4 sub-questions</option>
+              <option value="deep">Deep — 5 sub-questions</option>
+            </select>
+          </div>
+          <div>
+            <label for="maxSources">Max sources</label>
+            <select id="maxSources">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+          <button id="submitBtn" type="submit">Research →</button>
+        </div>
+      </form>
+      <div class="examples">
+        <span>Try:</span>
+        <span id="exampleChips"></span>
+      </div>
+      <p class="note" id="modeNote"></p>
+    </section>
+
+    <section id="progressCard" class="card hidden">
+      <h2>Agent workflow</h2>
+      <ol id="timeline" class="timeline">
+        <li data-agent="Planner">Planner <span class="status">waiting</span></li>
+        <li data-agent="Researcher">Researcher <span class="status">waiting</span></li>
+        <li data-agent="Summarizer">Summarizer <span class="status">waiting</span></li>
+        <li data-agent="Critic">Critic <span class="status">waiting</span></li>
+      </ol>
+      <p id="progressDetail" class="detail"></p>
+    </section>
+
+    <section id="errorCard" class="card error hidden"></section>
+
+    <section id="results" class="hidden">
+      <div class="meta card">
+        <span id="metaMode"></span>
+        <span id="metaTime"></span>
+        <span id="metaConfidence"></span>
+        <button id="copyBtn" type="button">Copy as Markdown</button>
+        <button id="downloadBtn" type="button">Download .md</button>
+      </div>
+
+      <div class="card">
+        <h2>📋 Research plan</h2>
+        <p id="planRationale" class="muted"></p>
+        <ol id="planList"></ol>
+      </div>
+
+      <div class="card">
+        <h2>📚 Sources <span id="sourceCount" class="muted"></span></h2>
+        <ul id="sourceList" class="sources"></ul>
+      </div>
+
+      <div class="card">
+        <h2>📝 Summary</h2>
+        <p id="summaryText"></p>
+        <div id="sections"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔎 Critic review</h2>
+        <p id="critiqueText"></p>
+        <ul id="issueList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>❓ Open questions</h2>
+        <ul id="openQuestions"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Free operation — DuckDuckGo + Wikipedia, deterministic summarisation.
+      Optional Gemini LLM when <code>GOOGLE_API_KEY</code> is set.
+      Built by Shruti Yadav · Architecture inspired by
+      <a href="https://github.com/Salman5043/ResearchPilot" target="_blank" rel="noopener">ResearchPilot</a>
+      (Apache-2.0).
+    </p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
